@@ -1,3 +1,4 @@
+ArrayList <Bullet> gun = new ArrayList<Bullet>();
 Spaceship bob;
 Star[] light = new Star[200];
 ArrayList <Asteroid> serena = new ArrayList <Asteroid>();
@@ -6,6 +7,8 @@ boolean wPressed = false;
 boolean sPressed = false;
 boolean aPressed = false;
 boolean dPressed = false;
+
+boolean spacePressed = false;
 
 
 float flashX = 0;
@@ -37,6 +40,9 @@ public void draw() {
   if (dPressed) {
     bob.turn(4);
   }
+  if (spacePressed){
+    gun.add(new Bullet(bob));
+  }  
 
   background(0);
 
@@ -84,6 +90,18 @@ if (flashAlpha > 1) {
       current.move();
     }
   }
+  
+  for (int i = gun.size() - 1; i >= 0; i--){
+    gun.get(i).show();
+    gun.get(i).move();
+    for (int j = serena.size() - 1; j >= 0; j--) {
+      if (dist((float)gun.get(i).getmyCenterX(), (float)gun.get(i).getmyCenterY(), (float)serena.get(j).getmyCenterX(), (float)serena.get(j).getmyCenterY()) < 20) {
+        serena.remove(j);
+        gun.remove(i);
+        j = -1;
+      }
+    }
+  }
 }
 
 public void keyPressed() {
@@ -91,6 +109,8 @@ public void keyPressed() {
   if (key == 's' || key == 'S') sPressed = true;
   if (key == 'a' || key == 'A') aPressed = true;
   if (key == 'd' || key == 'D') dPressed = true;
+  
+  if(key == ' ') spacePressed = true;
 
   if (key == 'h' || key == 'H') {
 
@@ -116,4 +136,5 @@ public void keyReleased() {
   if (key == 's' || key == 'S') sPressed = false;
   if (key == 'a' || key == 'A') aPressed = false;
   if (key == 'd' || key == 'D') dPressed = false;
+  if (key == ' ') spacePressed = false;
 }
